@@ -1,0 +1,44 @@
+# OS
+.DS_Store
+
+# Build output
+target/
+out/
+*.war
+*.class
+
+# IntelliJ / IDE
+# User-specific stuff:
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/dictionaries
+.idea/vcs.xml
+.idea/jsLibraryMappings.xml
+
+# Sensitive or high-churn files:
+.idea/dataSources/
+.idea/dataSources.ids
+.idea/dataSources.xml
+.idea/dataSources.local.xml
+.idea/sqlDataSources.xml
+.idea/dynamic.xml
+.idea/uiDesigner.xml
+*.iml
+/out/
+
+# Smart Tomcat plugin
+.smarttomcat/
+
+# Runtime data created by the app (relative to Tomcat's working dir)
+configFiles/
+configFiles\\GenConfigs
+uploaded/
+importFiles/
+
+# Scratch
+zip.txt
+*.log
+
+# Local-only
+.idea/
+CLAUDE.md

@@ -54,12 +54,12 @@ public class Config {
      */
 
     // for macOS
-    //public static final String SHP_TO_PGSQL_FILE_PATH = "/Applications/Postgres.app/Contents/Versions/12/bin/shp2pgsql";
-    //public static final String PGSQL_FILE_PATH = "/Applications/Postgres.app/Contents/Versions/12/bin/psql";
+    public static String SHP_TO_PGSQL_FILE_PATH = "/Applications/Postgres.app/Contents/Versions/18/bin/shp2pgsql";
+    public static String PGSQL_FILE_PATH = "/Applications/Postgres.app/Contents/Versions/18/bin/psql";
 
     // for Windows
-    public static  String SHP_TO_PGSQL_FILE_PATH ;//= "C:\\Program Files\\PostgreSQL\\9.6\\bin\\shp2pgsql.exe";
-    public static  String PGSQL_FILE_PATH ;//= "C:\\Program Files\\PostgreSQL\\9.6\\bin\\psql.exe";
+    //public static  String SHP_TO_PGSQL_FILE_PATH ;//= "C:\\Program Files\\PostgreSQL\\9.6\\bin\\shp2pgsql.exe";
+    //public static  String PGSQL_FILE_PATH ;//= "C:\\Program Files\\PostgreSQL\\9.6\\bin\\psql.exe";
 
 
 }

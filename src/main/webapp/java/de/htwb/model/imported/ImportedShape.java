@@ -26,14 +26,14 @@ public class ImportedShape
     private String country ;
     private String geom;
 
-    public ImportedShape(int id, String name, Date validSince, int validUntilYear, Polygon[] polygons)
+    public ImportedShape(int id, String name, Date validSince, int validUntilYear, int classificationId, Polygon[] polygons)
     {
         this.id = id;
         this.name = name;
         this.validSince = validSince;
         this.validUntilYear = validUntilYear;
         this.polygons = polygons;
-        this.classificationId = 0;
+        this.classificationId = classificationId;
     }
     public ImportedShape(int id, String name, Date validSince,  int validSinceDay
             , int validSinceMonth
@@ -41,7 +41,7 @@ public class ImportedShape
             , Date validUntil
             , int validUntilDay
             , int validUntilMonth
-            , int validUntilYear, Polygon[] polygons)
+            , int validUntilYear, int classificationId, Polygon[] polygons)
     {
         this.id = id;
         this.name = name;
@@ -54,14 +54,13 @@ public class ImportedShape
         this.validUntilMonth = validUntilMonth;
         this.validUntilYear = validUntilYear;
         this.polygons = polygons;
-        this.classificationId = 0;
+        this.classificationId = classificationId;
     }
-    public ImportedShape(int id, String country, String geom,Polygon[] polygons)
+    public ImportedShape(int id, String country, String geom, Polygon[] polygons)
     {
         this.id = id;
         this.country = country;
         this.geom = geom;
-
     }
 
     public Polygon[] getPolygons() {

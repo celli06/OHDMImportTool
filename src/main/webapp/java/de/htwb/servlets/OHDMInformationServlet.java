@@ -3,6 +3,7 @@ package de.htwb.servlets;
 import com.google.gson.Gson;
 import de.htwb.model.DatabaseRepository;
 import de.htwb.model.ohdm.OHDMClassification;
+import de.htwb.shpImport.ShapeImporter;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -14,6 +15,16 @@ import java.util.ArrayList;
 
 @WebServlet("/OHDMInformation")
 public class OHDMInformationServlet extends HttpServlet {
+
+    private ShapeImporter shapeImporter;
+
+    @Override
+    public void init() throws ServletException {
+        super.init();
+        shapeImporter = new ShapeImporter();
+        shapeImporter.CreateConfigs();
+        shapeImporter.LoadConfigs();
+    }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {

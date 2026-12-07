@@ -3,6 +3,7 @@ package de.htwb.shpImport;
 import javax.servlet.http.Part;
 import java.io.*;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -322,25 +323,54 @@ public class ShapeImporter
     private List unzipFile(File zipFile) throws IOException
     {
         List<File> unzippedFiles = new ArrayList<>();
-        ZipInputStream zis = new ZipInputStream(new FileInputStream(zipFile));
-        ZipEntry zipEntry;
+        File destinationDir = zipFile.getParentFile();
+        Path destinationPath = destinationDir.toPath().toRealPath();
         byte[] buffer = new byte[BUFFER_SIZE];
-        while((zipEntry = zis.getNextEntry()) != null)
-        {
-            File newFile = new File(zipFile.getParent(), zipEntry.getName());
-            unzippedFiles.add(newFile);
-            try(FileOutputStream fops = new FileOutputStream(newFile))
-            {
-                int len;
-                while((len = zis.read(buffer)) > 0)
-                {
-                    fops.write(buffer, 0, len);
+
+        try (ZipInputStream zis = new ZipInputStream(
+                new FileInputStream(zipFile))) {
+            ZipEntry zipEntry;
+
+            while ((zipEntry = zis.getNextEntry()) != null) {
+
+                String entryName = zipEntry.getName();
+
+                // Ignore macOS metadata
+                if (entryName.startsWith("__MACOSX/") ||
+                        entryName.contains("/__MACOSX/") ||
+                        entryName.startsWith("._") ||
+                        entryName.contains("/._")) {
+
+                    zis.closeEntry();
+                    continue;
                 }
+
+                Path newPath = destinationPath.resolve(entryName).normalize();
+                if (!newPath.startsWith(destinationPath)) {
+                    throw new IOException(
+                            "Invalid ZIP entry path: " + entryName
+                    );
+                }
+
+                File newFile = newPath.toFile();
+                if (zipEntry.isDirectory()) {
+                    Files.createDirectories(newPath);
+                } else {
+                    Path parent = newPath.getParent();
+                    if (parent != null)
+                        Files.createDirectories(parent);
+
+                    try (FileOutputStream fops = new FileOutputStream(newFile)) {
+                        int len;
+                        while ((len = zis.read(buffer)) > 0) {
+                            fops.write(buffer, 0, len);
+                        }
+                    }
+                    unzippedFiles.add(newFile);
+                }
+                zis.closeEntry();
             }
         }
-
-        zis.closeEntry();
-        zis.close();
         return unzippedFiles;
     }
 
