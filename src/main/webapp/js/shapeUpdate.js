@@ -154,20 +154,35 @@ function displayImportedShapes(importedShapes) {
             valueField: "id",
             labelField: "subclassName",
             searchField: ["id", "name", "subclassName"],
-            options: OHDMClasses
+            options: OHDMClasses,
+            create: false,
+            render: {
+                item: function (item, escape) {
+                    return (
+                        "<div style='display: flex; gap: 8px; width: 95%;'>" +
+                        '<span class="classificationID">' + escape(item.id) + "</span>" + " - " +
+                        '<span class="subclassName">' + escape(item.subclassName) + "</span>" +
+                        '<span class="classificationName">' + escape(item.name) + "</span>" +
+                        "</div>"
+                    );
+                },
+                option: function (item, escape) {
+                    return (
+                        "<div style='display: flex; gap: 8px; overflow: hidden'>" +
+                        '<span class="classificationID">' + escape(item.id) + "</span>" + " - " +
+                        '<span class="subclassName">' + escape(item.subclassName) + "</span>" +
+                        '<span class="classificationName">' + escape(item.name) + "</span>" +
+                        "</div>"
+                    );
+                },
+            },
         });
 
         let selectize = $select[0].selectize;
-        let selectedClass = OHDMClasses.find(
-            c => String(c.id) === String(classificationId)
-        );
-
         if (classificationId) {
-            selectize.setValue(String(classificationId));
-        } else {
-            console.warn("Classification not found:", classificationId);
+            selectize.setValue([(classificationId)]);
         }
-        console.log($("#classificationDropDown" + shapeId)[0])
+
         $("#update" + shapeId).click(function () {
             updateShape(i);
         });

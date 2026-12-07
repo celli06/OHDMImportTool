@@ -28,7 +28,7 @@ Configure the necessary constants in the file [src/main/webapp/java/de/htwb/shpI
 - click in 'Run' on 'Edit Configuration'
 - add 'TomCat Server' to configuration
 - set URL to root path (http://localhost:8080/)
-- before lunch: add 'OHDMInformation.war' as Build Artifact
+- before launch: add 'OHDMInformation.war' as Build Artifact
 
 ![IntelliJ TomCat configuration 1](img/image_01.png?raw=true)
 

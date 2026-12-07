@@ -55,3 +55,12 @@ label {
         color: black;
     }
 }
+
+.classificationID {
+}
+.subclassName {
+    flex: 1;
+}
+.classificationName {
+    opacity: 70%;
+}
